@@ -21,14 +21,3 @@ updates:
           - '*'
     cooldown:
       default-days: 7
-
-  - package-ecosystem: devcontainers
-    directory: /
-    schedule:
-      interval: monthly
-    groups:
-      dependencies:
-        patterns:
-          - '*'
-    cooldown:
-      default-days: 7
