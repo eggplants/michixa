@@ -38,7 +38,9 @@
       target="_blank"
       rel="noopener noreferrer"
       onclick={copyFeedUrl}
-      aria-label="RSSフィードのURLをコピー">{feedCopied ? '✅' : '📡'}</a>
+      aria-label="RSSフィードのURLをコピー">
+      {feedCopied ? '✅' : '📡'}
+    </a>
     <span class="visually-hidden" role="status" aria-live="polite">
       {feedCopied ? 'RSSフィードのURLをコピーしました' : ''}
     </span>

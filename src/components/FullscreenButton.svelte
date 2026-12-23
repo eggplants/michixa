@@ -44,7 +44,9 @@
   class="fullscreen-btn"
   onclick={() => void toggleFullscreen()}
   aria-pressed={isFullscreen}
-  aria-label={isFullscreen ? 'フルスクリーンを解除' : 'フルスクリーン表示'}>⛶</button>
+  aria-label={isFullscreen ? 'フルスクリーンを解除' : 'フルスクリーン表示'}>
+  ⛶
+</button>
 
 <style>
   .fullscreen-btn {

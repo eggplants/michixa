@@ -152,33 +152,42 @@
     <ul>
       <li>
         漫画:
-        <a href="http://momoirocode.web.fc2.com" target="_blank" rel="noopener noreferrer"
-          >momoirocode.web.fc2.com</a>
+        <a href="http://momoirocode.web.fc2.com" target="_blank" rel="noopener noreferrer">
+          momoirocode.web.fc2.com
+        </a>
       </li>
       <li>
         Booth:
-        <a href="https://momotori.booth.pm" target="_blank" rel="noopener noreferrer"
-          >momotori.booth.pm</a>
+        <a href="https://momotori.booth.pm" target="_blank" rel="noopener noreferrer">
+          momotori.booth.pm
+        </a>
       </li>
       <li>
         DLsite:
         <a
           href="https://www.dlsite.com/home/circle/profile/=/maker_id/RG24350.html"
           target="_blank"
-          rel="noopener noreferrer">桃色CODE / RG24350</a>
+          rel="noopener noreferrer">
+          桃色CODE / RG24350
+        </a>
       </li>
     </ul>
     <u>ソースコード</u>
     <ul>
       <li>
         漫画データ:
-        <a href="https://github.com/iranika/mo-code-4koma" target="_blank" rel="noopener noreferrer"
-          >iranika/mo-code-4koma</a>
+        <a
+          href="https://github.com/iranika/mo-code-4koma"
+          target="_blank"
+          rel="noopener noreferrer">
+          iranika/mo-code-4koma
+        </a>
       </li>
       <li>
         リポジトリ:
-        <a href="https://github.com/eggplants/michixa" target="_blank" rel="noopener noreferrer"
-          >eggplants/michixa</a>
+        <a href="https://github.com/eggplants/michixa" target="_blank" rel="noopener noreferrer">
+          eggplants/michixa
+        </a>
       </li>
     </ul>
   </Modal>
