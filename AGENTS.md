@@ -16,7 +16,12 @@ vp run check        # vp check (oxlint + oxfmt) + svelte-check
 vp check --fix      # auto-fix formatting issues
 mise run ghalint    # lint GitHub Actions workflows (ghalint)
 mise run pre-commit # ghalint + vp check --fix
+
+mise run renovate-validate  # check .github/renovate.json
+mise run renovate-dry-run   # report what Renovate would raise, changing nothing
 ```
+
+Renovate (`.github/renovate.json`) raises the action digests and the tools in `mise.toml` once a month, and refreshes `pnpm-lock.yaml` then; a range in `package.json` changes only when a release falls outside it. It leaves a tool set to `latest` alone, so `mise.toml` names a version for each.
 
 `vp run check` must pass (0 errors, 0 warnings) before committing. It runs both `vp check` (oxlint/oxfmt on TS/CSS) and `svelte-check` (Svelte-specific type checking and a11y warnings).
 
