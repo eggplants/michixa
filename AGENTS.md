@@ -14,6 +14,8 @@ vp dev              # dev server at http://localhost:5173/michixa/
 vp run build        # svelte-check + vite build → dist/
 vp run check        # vp check (oxlint + oxfmt) + svelte-check
 vp check --fix      # auto-fix formatting issues
+vp test             # unit tests + the stories in headless Chromium (see Tests)
+vp test --coverage  # the same with a report in coverage/; what CI runs
 mise run ghalint    # lint GitHub Actions workflows (ghalint)
 mise run pre-commit # ghalint + vp check --fix
 
@@ -24,6 +26,14 @@ mise run renovate-dry-run   # report what Renovate would raise, changing nothing
 Renovate (`.github/renovate.json`) raises the action digests and the tools in `mise.toml` once a month, and refreshes `pnpm-lock.yaml` then; a range in `package.json` changes only when a release falls outside it. It leaves a tool set to `latest` alone, so `mise.toml` names a version for each.
 
 `vp run check` must pass (0 errors, 0 warnings) before committing. It runs both `vp check` (oxlint/oxfmt on TS/CSS) and `svelte-check` (Svelte-specific type checking and a11y warnings).
+
+## Tests
+
+`vp test` runs the two projects in the `test` block of `vite.config.ts`: `unit`, the in-source tests of `src/**/*.ts` (the `if (import.meta.vitest)` blocks) in happy-dom, and `storybook`, the stories in headless Chromium through `@storybook/addon-vitest`. The second needs Playwright's Chromium: `vp run sb:setup-playwright`, once.
+
+- Test code imports from `vite-plus/test` (the provider from `vite-plus/test/browser-playwright`), not `vitest`; the lint rule `vite-plus/prefer-vite-plus-imports` reports a `vitest` import. The type of `import.meta.vitest` comes from `vite-plus/test/importMeta` in `tsconfig.json`.
+- `vitest` is in `devDependencies` though no file imports it: `@vitest/browser-playwright`, `@vitest/coverage-v8` and `@storybook/addon-vitest` name it as a peer. They resolve to the Vitest that comes with `vite-plus` without it too, but `vp migrate` puts it back in a project that uses browser mode, so it stays.
+- The catalog of `pnpm-workspace.yaml` is one release of Vite+: `npm view vite-plus@<version> dependencies.vite` names the `vite` alias, `… dependencies.vitest` the version of `vitest` and of the two `@vitest/*` packages. With `vite-plus` moved and not the alias, `vp build` stops with `Expected @voidzero-dev/vite-plus-core@…, but found …`. A pull request that moves only one (a security update does) is put right with `vp migrate --no-interactive --no-hooks --no-agent --no-editor` on its branch.
 
 ## Architecture
 

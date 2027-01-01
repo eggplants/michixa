@@ -35,3 +35,4 @@ coverage/
 
 # svelte-check --tsgo intermediate output
 .svelte-check/
+.vitest/
