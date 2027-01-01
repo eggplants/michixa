@@ -9,12 +9,7 @@ const pwaPluginNames: readonly string[] = [
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|ts|svelte)'],
-  addons: [
-    '@storybook/addon-svelte-csf',
-    '@storybook/addon-a11y',
-    '@storybook/addon-docs',
-    '@storybook/addon-vitest',
-  ],
+  addons: ['@storybook/addon-a11y', '@storybook/addon-docs', '@storybook/addon-vitest'],
   framework: '@storybook/svelte-vite',
   viteFinal: async config => {
     const plugins = config.plugins?.filter(plugin => {

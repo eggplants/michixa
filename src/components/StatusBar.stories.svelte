@@ -1,5 +1,5 @@
 <script module>
-  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import StatusBar from './StatusBar.svelte'
 

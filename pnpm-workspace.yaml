@@ -9,5 +9,3 @@ catalog:
 overrides:
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
-patchedDependencies:
-  '@storybook/addon-svelte-csf@5.1.5': patches/@storybook__addon-svelte-csf@5.1.5.patch
