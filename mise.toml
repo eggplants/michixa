@@ -12,7 +12,7 @@ gh = "2.108.0"
 ghalint = "1.6.0"
 node = "26.15.1"
 # https://github.com/yarnpkg/berry/issues/7182
-"npm:renovate" = { version = "45.52.1", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
+"npm:renovate" = { version = "45.53.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
 pinact = "5.0.2"
 rg = "16.0.0"
 shfmt = "3.15.0"
