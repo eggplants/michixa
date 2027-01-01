@@ -1,6 +1,6 @@
 {
   "entry": ["svelte.config.ts"],
-  "ignoreDependencies": ["svelte-check", "@typescript/native"],
+  "ignoreDependencies": ["svelte-check", "@sveltejs/ts-content-mapper"],
   "ignoreBinaries": ["exiftool", "awk"],
   "storybook": true
 }

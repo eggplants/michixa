@@ -29,7 +29,7 @@ run = "ghalint run"
 run = "shfmt -s"
 
 [tasks.svelte-check]
-run = "vpx svelte-check --tsgo"
+run = "vpx svelte-check --tsconfig ./tsconfig.svelte.json"
 
 [tasks.knip]
 run = "vpx knip"

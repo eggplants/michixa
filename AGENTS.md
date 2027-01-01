@@ -11,21 +11,24 @@ Runtime and package management also go through `vp`. Use `vp help` to list comma
 ```bash
 vp install          # install dependencies (run after pulling)
 vp dev              # dev server at http://localhost:5173/michixa/
-vp run build        # svelte-check + vite build → dist/
-vp run check        # vp check (oxlint + oxfmt) + svelte-check
+vp run build        # vite build → dist/
+vp check            # oxfmt + oxlint + type check of the .ts files
 vp check --fix      # auto-fix formatting issues
 vp test             # unit tests + the stories in headless Chromium (see Tests)
 vp test --coverage  # the same with a report in coverage/; what CI runs
 mise run ghalint    # lint GitHub Actions workflows (ghalint)
-mise run pre-commit # ghalint + vp check --fix
+mise run pre-commit # ghalint + svelte-check + vp check --fix + knip
 
+mise run svelte-check       # type check the .svelte files
 mise run renovate-validate  # check .github/renovate.json
 mise run renovate-dry-run   # report what Renovate would raise, changing nothing
 ```
 
 Renovate (`.github/renovate.json`) raises the action digests and the tools in `mise.toml` once a month, and refreshes `pnpm-lock.yaml` then; a range in `package.json` changes only when a release falls outside it. It leaves a tool set to `latest` alone, so `mise.toml` names a version for each.
 
-`vp run check` must pass (0 errors, 0 warnings) before committing. It runs both `vp check` (oxlint/oxfmt on TS/CSS) and `svelte-check` (Svelte-specific type checking and a11y warnings).
+`vp check` and `mise run svelte-check` must pass (0 errors, 0 warnings) before committing; `mise run pre-commit` runs both. `vp check` formats, lints and type checks the `.ts` files; `svelte-check` does the Svelte-specific type checking and the a11y warnings.
+
+svelte-check runs on TypeScript 7.1, which reads `.svelte` files through a content mapper (`@sveltejs/ts-content-mapper`). The mapper is named in `tsconfig.svelte.json`, not in `tsconfig.json`: the type check of `vp check` refuses a tsconfig with `contentMappers` (`Content mappers require the '--runExternalCode' command line flag`). For the same reason Storybook, which looks in `tsconfig.json`, warns that it cannot read the component types for Controls and the Docs args table.
 
 ## Tests
 
