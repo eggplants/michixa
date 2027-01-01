@@ -23,7 +23,7 @@
 </script>
 
 {#if installPromptEvent}
-  <button class="install-btn" onclick={installPwa} aria-label="インストール"> 📥 </button>
+  <button class="install-btn" onclick={installPwa} aria-label="インストール">📥</button>
 {/if}
 
 <style>

@@ -100,9 +100,7 @@
 {#if loadState === 'loading'}
   <div class="overlay" role="status" aria-live="polite">読み込み中...</div>
 {:else if loadState === 'error'}
-  <div class="overlay error" role="alert">
-    データの読み込みに失敗しました: {errorMessage}
-  </div>
+  <div class="overlay error" role="alert">データの読み込みに失敗しました: {errorMessage}</div>
 {:else}
   <div class="viewer">
     <StatusBar

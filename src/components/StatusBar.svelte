@@ -31,7 +31,7 @@
 
 <header class="status-bar">
   <div class="header-left">
-    <button class="icon-btn" onclick={onShowAbout} aria-label="このサイトについて"> ℹ️ </button>
+    <button class="icon-btn" onclick={onShowAbout} aria-label="このサイトについて">ℹ️</button>
     <a
       class="icon-btn"
       href="/michixa/feed.xml"
@@ -52,7 +52,7 @@
   </span>
   <span class="header-right" aria-live="polite" aria-atomic="true">
     <InstallButton />
-    <button class="icon-btn" onclick={onShowEpisodeMenu} aria-label="話を選択"> 📕 </button>
+    <button class="icon-btn" onclick={onShowEpisodeMenu} aria-label="話を選択">📕</button>
   </span>
 </header>
 
